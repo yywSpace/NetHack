@@ -184,7 +184,7 @@ mzapwand(
               monverbself(mtmp, Monnam(mtmp), "挥舞", (char *) 0),
               doname(otmp));
     } else {
-        pline_mon(mtmp, "%s挥舞一%s%s!", Monnam(mtmp), quantifier(otmp), xname(otmp));
+        pline_mon(mtmp, "%s挥舞%s!", Monnam(mtmp), an(xname(otmp)));
         stop_occupation();
     }
     otmp->spe -= 1;
