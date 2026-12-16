@@ -1,6 +1,8 @@
 /* $NHDT-Header: NetHack 5.0 winprocs.h 2026/09/30_14:47:34 NetHack-5.0:1.102 $ */
 /* Copyright (c) David Cohrs, 1992                                */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified by yywSpace for the ANetHack Android port (androidconf, andsound,
+   window, and exit support), 2026-12-16. */
 
 #ifndef WINPROCS_H
 #define WINPROCS_H
@@ -24,6 +26,9 @@ enum wp_ids { wp_tty = 1, wp_X11, wp_Qt, wp_mswin, wp_curses,
 #endif
 #ifdef OUTDATED_STUFF
               wp_Gnome,
+#endif
+#ifdef ANDROID
+    wp_and,
 #endif
               wp_trace  // XXX do we need this?  should chainin/out get an id? TBD
 };

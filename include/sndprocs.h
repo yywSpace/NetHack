@@ -1,6 +1,8 @@
 /* $NHDT-Header: NetHack 5.0 sndprocs.h 2026/09/30_14:47:34 NetHack-5.0:1.32 $ */
 /* Copyright (c) Michael Allison, 2022                                */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified by yywSpace for the ANetHack Android port (androidconf, andsound,
+   window, and exit support), 2026-12-16. */
 
 #ifndef SNDPROCS_H
 #define SNDPROCS_H
@@ -39,6 +41,9 @@ enum soundlib_ids {
 #endif
 #ifdef SND_LIB_MAC68KSOUND
     soundlib_mac68ksound,
+#endif
+#ifdef SND_LIB_ANDSOUND
+    soundlib_andsound,
 #endif
     soundlib_notused
 };
@@ -198,7 +203,7 @@ SoundAchievement(0, sa2_xpleveldown, level);
         || defined(SND_LIB_MINIAUDIO) || defined(SND_LIB_FMOD) \
         || defined(SND_LIB_SOUND_ESCCODES) || defined(SND_LIB_VISSOUND) \
         || defined(SND_LIB_WINDSOUND) || defined(SND_LIB_MACSOUND) \
-        || defined(SND_LIB_MAC68KSOUND)
+        || defined(SND_LIB_MAC68KSOUND) || defined(SND_LIB_ANDSOUND)
 
 /* shortcut for conditional code in other files */
 #define SND_LIB_INTEGRATED

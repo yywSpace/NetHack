@@ -1,6 +1,8 @@
 /* $NHDT-Header: NetHack 5.0 windows.c 2026/09/30_14:47:34 NetHack-5.0:1.153 $ */
 /* Copyright (c) D. Cohrs, 1993. */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified by yywSpace for the ANetHack Android port (androidconf, andsound,
+   window, and exit support), 2026-12-16. */
 
 #include "hack.h"
 #include "dlb.h"
@@ -45,6 +47,9 @@ extern struct window_procs mswin_procs;
 #endif
 #ifdef SHIM_GRAPHICS
 extern struct window_procs shim_procs;
+#endif
+#ifdef ANDROID_GRAPHICS
+extern struct window_procs and_procs;
 #endif
 #ifdef WINCHAIN
 extern struct window_procs chainin_procs;
@@ -132,6 +137,9 @@ static struct win_choices {
 #endif
 #ifdef SHIM_GRAPHICS
     { &shim_procs, 0 CHAINR(0) },
+#endif
+#ifdef ANDROID_GRAPHICS
+    {&and_procs, 0 CHAINR(0) },
 #endif
 #ifdef WINCHAIN
     { &chainin_procs, chainin_procs_init, chainin_procs_chain },

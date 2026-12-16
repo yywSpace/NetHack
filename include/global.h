@@ -2,6 +2,8 @@
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2006. */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified by yywSpace for the ANetHack Android port (androidconf, andsound,
+   window, and exit support), 2026-12-16. */
 
 #ifndef GLOBAL_H
 #define GLOBAL_H
@@ -174,6 +176,10 @@ typedef uchar nhsym;
 
 #ifdef TOS
 #include "tosconf.h"
+#endif
+
+#ifdef ANDROID
+#include "androidconf.h"
 #endif
 
 #include "warnings.h"

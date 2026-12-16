@@ -4,6 +4,8 @@
 /* Copyright (c) M. Stephenson, 1990, 1991.                       */
 /* Copyright (c) Dean Luick, 1990.                                */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified by yywSpace for the ANetHack Android port (androidconf, andsound,
+   window, and exit support), 2026-12-16. */
 
 /*
  * This can be linked into a binary to provide the functionality
@@ -235,6 +237,11 @@ static struct soundlib_information soundlib_opts[] = {
 #ifdef SND_LIB_MAC68KSOUND
     /* Uses the classic Mac OS Sound Manager */
     { soundlib_mac68ksound, "soundlib_mac68ksound", "", FALSE },
+#endif
+#ifdef SND_LIB_ANDSOUND
+    /* Uses Android SoundPool */
+    { soundlib_andsound, "soundlib_andsound",
+        "https://developer.android.com/reference/android/media/SoundPool", FALSE },
 #endif
     { 0, 0, 0, FALSE },
 };
