@@ -176,6 +176,10 @@ typedef uchar nhsym;
 #include "tosconf.h"
 #endif
 
+#ifdef ANDROID
+#include "androidconf.h"
+#endif
+
 #include "warnings.h"
 
 #ifdef MAC68K

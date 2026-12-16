@@ -236,6 +236,11 @@ static struct soundlib_information soundlib_opts[] = {
     /* Uses the classic Mac OS Sound Manager */
     { soundlib_mac68ksound, "soundlib_mac68ksound", "", FALSE },
 #endif
+#ifdef SND_LIB_ANDSOUND
+    /* Uses Android SoundPool */
+    { soundlib_andsound, "soundlib_andsound",
+        "https://developer.android.com/reference/android/media/SoundPool", FALSE },
+#endif
     { 0, 0, 0, FALSE },
 };
 #endif  /* !MAKEDEFS_C */
