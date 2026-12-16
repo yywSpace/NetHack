@@ -1,6 +1,8 @@
 /* $NHDT-Header: NetHack 5.0 sounds.c 2026/09/30_14:47:34 NetHack-5.0:1.179 $ */
 /*      Copyright (c) 1989 Janet Walz, Mike Threepoint */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified by yywSpace for the ANetHack Android port (androidconf, andsound,
+   window, and exit support), 2026-12-16. */
 
 #include "hack.h"
 
@@ -1738,6 +1740,9 @@ extern struct sound_procs qtsound_procs;
 #ifdef SND_LIB_MAC68KSOUND
 extern struct sound_procs mac68ksound_procs;
 #endif
+#ifdef SND_LIB_ANDSOUND
+extern struct sound_procs andsound_procs;
+#endif
 
 static struct sound_procs nosound_procs = {
     SOUNDID(nosound),
@@ -1791,6 +1796,9 @@ static struct sound_choices {
 #endif
 #ifdef SND_LIB_MAC68KSOUND
     { &mac68ksound_procs },
+#endif
+#ifdef SND_LIB_ANDSOUND
+    { &andsound_procs },
 #endif
 };
 

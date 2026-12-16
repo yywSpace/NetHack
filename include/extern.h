@@ -1,6 +1,8 @@
 /* $NHDT-Header: NetHack 5.0 extern.h 2026/10/17_14:49:13 NetHack-5.0:1.1583 $ */
 /* Copyright (c) Steve Creps, 1988.                               */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified by yywSpace for the ANetHack Android port (androidconf, andsound,
+   window, and exit support), 2026-12-16. */
 
 #ifndef EXTERN_H
 #define EXTERN_H
@@ -2418,7 +2420,7 @@ extern const char *get_portable_device(void);
 #endif
 
 /* ### pcsys.c, windsys.c ### */
-#if defined(MICRO) || defined(WIN32)
+#if defined(MICRO) || defined(WIN32) || defined(ANDROID)
 ATTRNORETURN extern void nethack_exit(int) NORETURN;
 #else
 #define nethack_exit exit
